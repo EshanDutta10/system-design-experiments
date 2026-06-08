@@ -1,0 +1,20 @@
+# A lightweight Linux image running Node 20
+FROM node:20-alpine
+
+# Tell Docker: "Run all following commands inside the /app folder in the container"
+WORKDIR /app
+
+# Copy the dependency definitions
+COPY package.json package-lock.json* ./
+
+# Install the dependencies inside the container
+RUN npm install
+
+# Copy the rest of our application code (server.js)
+COPY server.js .
+
+# Document that this container uses port 3000
+EXPOSE 3000
+
+# The command to execute when the container boots up
+CMD ["node", "server.js"]
