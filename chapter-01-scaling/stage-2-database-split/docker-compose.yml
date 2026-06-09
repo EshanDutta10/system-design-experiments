@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Container 1: The Web Tier
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db       # Docker DNS automatically resolves 'db' to the database container's IP!
+      - DB_USER=postgres
+      - DB_PASSWORD=mysecretpassword
+      - DB_NAME=stage2_db
+    depends_on:
+      - db
+
+  # Container 2: The Data Tier
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=mysecretpassword
+      - POSTGRES_DB=stage2_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data # This makes the database persistent even if the container crashes!
+
+volumes:
+  pgdata:
