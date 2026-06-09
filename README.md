@@ -12,6 +12,8 @@ The experiments are organized chronologically, following an evolutionary archite
 
 * **[Chapter 2: Back-of-the-envelope Estimation](./chapter-02-estimation/README.md)**: A cheat sheet for latency numbers and high availability SLAs.
 
+* **[Chapter 3: Interview Framework](./chapter-03-framework/README.md)**: The 4-step playbook for structuring a 45-minute system design interview.
+
 ---
 
 ### Prerequisites
