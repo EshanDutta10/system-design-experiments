@@ -10,7 +10,7 @@ The experiments are organized chronologically, following an evolutionary archite
 
 * **[Chapter 1: Scaling From Zero to Millions](./chapter-01-scaling/README.md)**: Explore how a simple single-server setup evolves to include database separation, retry logic, horizontal scaling, and load balancing.
 
-* **[Chapter 2: Back-of-the-envelope Estimation](./chapter-02-estimation/README.md): A cheat sheet for latency numbers and high availability SLAs.
+* **[Chapter 2: Back-of-the-envelope Estimation](./chapter-02-estimation/README.md)**: A cheat sheet for latency numbers and high availability SLAs.
 
 ---
 
