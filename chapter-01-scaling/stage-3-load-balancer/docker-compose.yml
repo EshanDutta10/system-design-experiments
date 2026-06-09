@@ -1,0 +1,37 @@
+services:
+  # The Traffic Cop
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"  # Nginx is the ONLY service exposed to the outside world
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web
+
+  # The Web Tier
+  web:
+    build: .
+    # Notice: NO 'ports' section here! These are hidden behind the private Docker network.
+    environment:
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASSWORD=mysecretpassword
+      - DB_NAME=stage3_db
+    deploy:
+      replicas: 3 # Spin up 3 identical copies of this container!
+    depends_on:
+      - db
+
+  # The Data Tier
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=mysecretpassword
+      - POSTGRES_DB=stage3_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
