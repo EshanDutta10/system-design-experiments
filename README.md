@@ -1,1 +1,19 @@
 # System Design Experiments
+
+This repository contains practical, containerized implementations of core system design concepts, demonstrating how systems scale from a single user to millions of concurrent requests.
+
+---
+
+## Repository Structure
+
+The experiments are organized chronologically, following an evolutionary architecture path.
+
+* **[Chapter 1: Scaling From Zero to Millions](./chapter-01-scaling/README.md)**: Explore how a simple single-server setup evolves to include database separation, retry logic, horizontal scaling, and load balancing.
+
+---
+
+### Prerequisites
+
+You will need the following tools installed:
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine with Docker Compose.
+* [curl](https://curl.se/) or a similar API testing tool.
